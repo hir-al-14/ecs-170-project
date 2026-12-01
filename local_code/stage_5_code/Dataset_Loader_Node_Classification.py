@@ -4,8 +4,8 @@ Concrete IO class for a specific dataset
 
 # Copyright (c) 2017 Jiawei Zhang <jwzhanggy@gmail.com>
 # License: TBD
-
-from code.base_class.dataset import dataset
+from pathlib import Path
+from local_code.base_class.dataset import dataset
 import torch
 import numpy as np
 import scipy.sparse as sp
@@ -14,8 +14,25 @@ class Dataset_Loader(dataset):
     data = None
     dataset_name = None
 
-    def __init__(self, seed=None, dName=None, dDescription=None):
+    def __init__(self, seed=42, dName=None, dDescription=None):
         super(Dataset_Loader, self).__init__(dName, dDescription)
+
+        self.seed = seed
+        self.dataset_name = dName
+
+        # Locate the project root: ecs-170-project/
+        project_root = Path(__file__).resolve().parents[2]
+
+        # Locate the selected graph dataset.
+        self.dataset_source_folder_path = (
+                project_root / "data" / "stage_5_data" / dName
+        )
+
+        # Confirm that both required files exist.
+        for filename in ("node", "link"):
+            file_path = self.dataset_source_folder_path / filename
+            if not file_path.is_file():
+                raise FileNotFoundError(f"Missing dataset file: {file_path}")
 
     def adj_normalize(self, mx):
         """normalize sparse matrix"""
@@ -35,7 +52,7 @@ class Dataset_Loader(dataset):
         return torch.sparse.FloatTensor(indices, values, shape)
 
     def encode_onehot(self, labels):
-        classes = set(labels)
+        classes = sorted(set(labels))
         classes_dict = {c: np.identity(len(classes))[i, :] for i, c in enumerate(classes)}
         onehot_labels = np.array(list(map(classes_dict.get, labels)), dtype=np.int32)
         return onehot_labels
@@ -64,25 +81,83 @@ class Dataset_Loader(dataset):
         labels = torch.LongTensor(np.where(onehot_labels)[1])
         adj = self.sparse_mx_to_torch_sparse_tensor(norm_adj)
 
-        # the following part, you can either put them into the setting class or you can leave them in the dataset loader
-        # the following train, test, val index are just examples, sample the train, test according to project requirements
-        if self.dataset_name == 'cora':
-            idx_train = range(140)
-            idx_test = range(200, 1200)
-            idx_val = range(1200, 1500)
-        elif self.dataset_name == 'citeseer':
-            idx_train = range(120)
-            idx_test = range(200, 1200)
-            idx_val = range(1200, 1500)
-        elif self.dataset_name == 'pubmed':
-            idx_train = range(60)
-            idx_test = range(6300, 7300)
-            idx_val = range(6000, 6300)
-        #---- cora-small is a toy dataset I hand crafted for debugging purposes ---
+        '''
+        Randomly selects nodes instead of taking fixed ranges.
+        Selects the required number of nodes from each class.
+        Prevents overlap between training, validation, and testing sets for the three main datasets.
+        Makes the partitions reproducible using the random seed.
+        Checks whether each class has enough nodes before sampling.
+        '''
+        if self.dataset_name in ('cora', 'citeseer', 'pubmed'):
+
+            # Required number of nodes per class
+            train_per_class = 20
+            test_per_class = 150 if self.dataset_name == 'cora' else 200
+
+            # Separate validation nodes (our chosen setting)
+            val_per_class = 10
+
+            # Reproducible random number generator
+            rng = np.random.default_rng(self.seed)
+
+            # Convert labels to NumPy for indexing
+            y_numpy = labels.numpy()
+
+            # Store selected node indices
+            idx_train = []
+            idx_test = []
+            idx_val = []
+
+            # Sample nodes separately from each class
+            for cls in np.unique(y_numpy):
+
+                # Find all nodes belonging to this class
+                class_indices = np.flatnonzero(y_numpy == cls)
+
+                # Total nodes required from this class
+                required = train_per_class + test_per_class + val_per_class
+
+                if len(class_indices) < required:
+                    raise ValueError(
+                        f"Class {cls} has only {len(class_indices)} nodes; "
+                        f"{required} required."
+                    )
+
+                # Randomly shuffle indices within the class
+                shuffled = rng.permutation(class_indices)
+
+                # Select disjoint training nodes
+                idx_train.extend(
+                    shuffled[:train_per_class]
+                )
+
+                # Select disjoint testing nodes
+                idx_test.extend(
+                    shuffled[train_per_class:
+                             train_per_class + test_per_class]
+                )
+
+                # Select disjoint validation nodes
+                idx_val.extend(
+                    shuffled[train_per_class + test_per_class:
+                             required]
+                )
+
+            # Randomize ordering within each partition
+            idx_train = rng.permutation(idx_train)
+            idx_test = rng.permutation(idx_test)
+            idx_val = rng.permutation(idx_val)
+
         elif self.dataset_name == 'cora-small':
+            # Preserve the instructor's original toy-dataset example
             idx_train = range(5)
             idx_val = range(5, 10)
             idx_test = range(5, 10)
+
+        else:
+            raise ValueError(
+                f"Unsupported dataset: {self.dataset_name}"
+            )
 
         idx_train = torch.LongTensor(idx_train)
         idx_val = torch.LongTensor(idx_val)
