@@ -184,7 +184,7 @@ fabric.properties
 
 .DS_Store
 
-*:Zone.Identifier
+*Zone.Identifier
 
 __pycache__/
 # Intermediate generation snapshots; selected checkpoints are tracked.
