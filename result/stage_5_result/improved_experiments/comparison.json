@@ -1,0 +1,62 @@
+{
+    "cora": {
+        "baseline": {
+            "accuracy": 0.7980952380952381,
+            "precision": 0.7992560181145102,
+            "recall": 0.7980952380952381,
+            "f1": 0.7979770642516858,
+            "test_loss": 0.6692777872085571,
+            "epochs_trained": 200,
+            "selected_epoch": 200
+        },
+        "improved": {
+            "accuracy": 0.799047619047619,
+            "precision": 0.8021955901777204,
+            "recall": 0.7990476190476192,
+            "f1": 0.799318774328355,
+            "test_loss": 0.6365181803703308,
+            "epochs_trained": 64,
+            "selected_epoch": 34
+        }
+    },
+    "citeseer": {
+        "baseline": {
+            "accuracy": 0.62,
+            "precision": 0.6117974186901386,
+            "recall": 0.62,
+            "f1": 0.6130946251899857,
+            "test_loss": 1.3078277111053467,
+            "epochs_trained": 200,
+            "selected_epoch": 200
+        },
+        "improved": {
+            "accuracy": 0.6108333333333333,
+            "precision": 0.606046525626748,
+            "recall": 0.6108333333333333,
+            "f1": 0.6027200485126981,
+            "test_loss": 1.2653030157089233,
+            "epochs_trained": 127,
+            "selected_epoch": 97
+        }
+    },
+    "pubmed": {
+        "baseline": {
+            "accuracy": 0.835,
+            "precision": 0.8340981889513164,
+            "recall": 0.835,
+            "f1": 0.8341070217573826,
+            "test_loss": 0.46736934781074524,
+            "epochs_trained": 200,
+            "selected_epoch": 200
+        },
+        "improved": {
+            "accuracy": 0.85,
+            "precision": 0.8500410574792095,
+            "recall": 0.85,
+            "f1": 0.848763571383941,
+            "test_loss": 0.5215404629707336,
+            "epochs_trained": 86,
+            "selected_epoch": 56
+        }
+    }
+}
