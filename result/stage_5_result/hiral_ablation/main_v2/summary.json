@@ -1,0 +1,172 @@
+{
+  "completed": 75,
+  "failed": 0,
+  "expected_main_runs": 75,
+  "results": [
+    {
+      "dataset": "citeseer",
+      "variant": "baseline",
+      "n": 5,
+      "accuracy_mean": 0.6194999999999999,
+      "accuracy_std": 0.021639405927355988,
+      "accuracy_paired_delta": 0.0,
+      "macro_f1_mean": 0.613156559302271,
+      "macro_f1_std": 0.02092359798947772,
+      "macro_f1_paired_delta": 0.0
+    },
+    {
+      "dataset": "citeseer",
+      "variant": "drop_edges_20",
+      "n": 5,
+      "accuracy_mean": 0.6103333333333333,
+      "accuracy_std": 0.013496398696607128,
+      "accuracy_paired_delta": -0.009166666666666679,
+      "macro_f1_mean": 0.6031215270989185,
+      "macro_f1_std": 0.018439567156595643,
+      "macro_f1_paired_delta": -0.0100350322033524
+    },
+    {
+      "dataset": "citeseer",
+      "variant": "mlp",
+      "n": 5,
+      "accuracy_mean": 0.495,
+      "accuracy_std": 0.008518770125108684,
+      "accuracy_paired_delta": -0.12450000000000001,
+      "macro_f1_mean": 0.4893622992681811,
+      "macro_f1_std": 0.00759816952969775,
+      "macro_f1_paired_delta": -0.12379426003408985
+    },
+    {
+      "dataset": "citeseer",
+      "variant": "no_normalization",
+      "n": 5,
+      "accuracy_mean": 0.49383333333333335,
+      "accuracy_std": 0.07775629663677834,
+      "accuracy_paired_delta": -0.12566666666666665,
+      "macro_f1_mean": 0.47963721535578746,
+      "macro_f1_std": 0.08568384060407983,
+      "macro_f1_paired_delta": -0.1335193439464835
+    },
+    {
+      "dataset": "citeseer",
+      "variant": "no_self_loops",
+      "n": 5,
+      "accuracy_mean": 0.6013333333333334,
+      "accuracy_std": 0.011896544783161926,
+      "accuracy_paired_delta": -0.018166666666666685,
+      "macro_f1_mean": 0.5926260468850091,
+      "macro_f1_std": 0.015618875551089739,
+      "macro_f1_paired_delta": -0.020530512417261847
+    },
+    {
+      "dataset": "cora",
+      "variant": "baseline",
+      "n": 5,
+      "accuracy_mean": 0.8078095238095239,
+      "accuracy_std": 0.012296414683108088,
+      "accuracy_paired_delta": 0.0,
+      "macro_f1_mean": 0.8068077773644561,
+      "macro_f1_std": 0.013879682086614392,
+      "macro_f1_paired_delta": 0.0
+    },
+    {
+      "dataset": "cora",
+      "variant": "drop_edges_20",
+      "n": 5,
+      "accuracy_mean": 0.7908571428571429,
+      "accuracy_std": 0.009100098427117165,
+      "accuracy_paired_delta": -0.016952380952380986,
+      "macro_f1_mean": 0.7897631870199996,
+      "macro_f1_std": 0.00814230818697148,
+      "macro_f1_paired_delta": -0.01704459034445649
+    },
+    {
+      "dataset": "cora",
+      "variant": "mlp",
+      "n": 5,
+      "accuracy_mean": 0.548952380952381,
+      "accuracy_std": 0.014006801069140542,
+      "accuracy_paired_delta": -0.25885714285714284,
+      "macro_f1_mean": 0.5434828684811479,
+      "macro_f1_std": 0.015582005252880253,
+      "macro_f1_paired_delta": -0.2633249088833082
+    },
+    {
+      "dataset": "cora",
+      "variant": "no_normalization",
+      "n": 5,
+      "accuracy_mean": 0.7685714285714285,
+      "accuracy_std": 0.0071269664509979475,
+      "accuracy_paired_delta": -0.03923809523809525,
+      "macro_f1_mean": 0.7677733296968056,
+      "macro_f1_std": 0.008396257104090674,
+      "macro_f1_paired_delta": -0.03903444766765056
+    },
+    {
+      "dataset": "cora",
+      "variant": "no_self_loops",
+      "n": 5,
+      "accuracy_mean": 0.8053333333333335,
+      "accuracy_std": 0.005816545327467624,
+      "accuracy_paired_delta": -0.0024761904761904764,
+      "macro_f1_mean": 0.8036994825253654,
+      "macro_f1_std": 0.006606310386613374,
+      "macro_f1_paired_delta": -0.003108294839090542
+    },
+    {
+      "dataset": "pubmed",
+      "variant": "baseline",
+      "n": 5,
+      "accuracy_mean": 0.7883333333333333,
+      "accuracy_std": 0.05073077085074807,
+      "accuracy_paired_delta": 0.0,
+      "macro_f1_mean": 0.7865219209592836,
+      "macro_f1_std": 0.051405829645369036,
+      "macro_f1_paired_delta": 0.0
+    },
+    {
+      "dataset": "pubmed",
+      "variant": "drop_edges_20",
+      "n": 5,
+      "accuracy_mean": 0.7806666666666666,
+      "accuracy_std": 0.054232011866711255,
+      "accuracy_paired_delta": -0.007666666666666666,
+      "macro_f1_mean": 0.7785845552170276,
+      "macro_f1_std": 0.05476502361870014,
+      "macro_f1_paired_delta": -0.007937365742255963
+    },
+    {
+      "dataset": "pubmed",
+      "variant": "mlp",
+      "n": 5,
+      "accuracy_mean": 0.7126666666666666,
+      "accuracy_std": 0.037649701194033394,
+      "accuracy_paired_delta": -0.07566666666666666,
+      "macro_f1_mean": 0.7099240370876426,
+      "macro_f1_std": 0.038074175012528695,
+      "macro_f1_paired_delta": -0.07659788387164093
+    },
+    {
+      "dataset": "pubmed",
+      "variant": "no_normalization",
+      "n": 5,
+      "accuracy_mean": 0.758,
+      "accuracy_std": 0.03695718243228687,
+      "accuracy_paired_delta": -0.030333333333333323,
+      "macro_f1_mean": 0.7568520092582035,
+      "macro_f1_std": 0.03647988528901029,
+      "macro_f1_paired_delta": -0.02966991170108013
+    },
+    {
+      "dataset": "pubmed",
+      "variant": "no_self_loops",
+      "n": 5,
+      "accuracy_mean": 0.742,
+      "accuracy_std": 0.04704312442382579,
+      "accuracy_paired_delta": -0.04633333333333332,
+      "macro_f1_mean": 0.7392051615339726,
+      "macro_f1_std": 0.04844039084127003,
+      "macro_f1_paired_delta": -0.047316759425311015
+    }
+  ]
+}

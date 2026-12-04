@@ -39,5 +39,5 @@ paired metric differences from baseline; figures use predetermined seed 42.
 The main validation-selected baseline can differ from the team's final-epoch result.
 
 Protocol v2 preserves repeated link weights and existing self-loops exactly as
-the team loader does. The discarded main/ directory contains preliminary v1
-runs that deduplicated links; do not use those runs in the report.
+the team loader does. Preliminary v1 runs that deduplicated links were moved to
+/tmp/stage5-ablation-discarded-v1 and are excluded from the report.
