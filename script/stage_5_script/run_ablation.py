@@ -28,7 +28,7 @@ def run(data, dataset, variant, seed, args, directory):
     config = dict(dataset=dataset, variant=variant, split_seed=seed, training_seed=seed,
                   edge_seed=seed + 10000, hidden=24, dropout=0.4, lr=0.012,
                   weight_decay=4e-4, epochs=args.epochs, patience=args.patience,
-                  selection=args.selection, protocol_version=1, threads=args.threads)
+                  selection=args.selection, protocol_version=2, threads=args.threads)
     fingerprint = hashlib.sha256(json.dumps(config, sort_keys=True).encode()).hexdigest()
     directory.mkdir(parents=True, exist_ok=True)
     path = directory / 'run.json'
@@ -48,7 +48,11 @@ def run(data, dataset, variant, seed, args, directory):
     model = (FeatureMLP if variant == 'mlp' else GCN)(X.shape[1], 24, int(y.max()) + 1, 0.4)
     optimizer = torch.optim.Adam(model.parameters(), lr=0.012, weight_decay=4e-4)
     criterion = torch.nn.CrossEntropyLoss()
-    history, best_state, best_loss, best_epoch, wait = [], None, float('inf'), 0, 0
+    history = []
+    best_state = None
+    best_loss = float("inf")
+    best_epoch = 0
+    wait = 0
     started = time.perf_counter()
     status = 'complete'
     for epoch in range(1, args.epochs + 1):
@@ -74,7 +78,9 @@ def run(data, dataset, variant, seed, args, directory):
             break
         history.append(dict(epoch=epoch, train_loss=train_loss, val_loss=val_loss, val_accuracy=val_acc))
         if val_loss < best_loss:
-            best_loss, best_epoch, wait = val_loss, epoch, 0
+            best_loss = val_loss
+            best_epoch = epoch
+            wait = 0
             best_state = copy.deepcopy(model.state_dict())
         else:
             wait += 1
@@ -113,7 +119,7 @@ def main():
     parser.add_argument('--patience', type=int, default=30)
     parser.add_argument('--threads', type=int, default=2)
     parser.add_argument('--selection', choices=['validation', 'final'], default='validation')
-    parser.add_argument('--output', type=Path, default=ROOT / 'result/stage_5_result/hiral_ablation/main')
+    parser.add_argument('--output', type=Path, default=ROOT / 'result/stage_5_result/hiral_ablation/main_v2')
     args = parser.parse_args()
     if min(args.epochs, args.patience, args.threads) < 1:
         parser.error('epochs, patience, and threads must be positive')

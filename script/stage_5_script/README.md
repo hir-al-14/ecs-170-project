@@ -26,7 +26,7 @@ scikit-learn, matplotlib). CPU execution uses two threads by default.
 .venv/bin/python script/stage_5_script/run_ablation.py --variants baseline --seeds 42 --selection final --output result/stage_5_result/hiral_ablation/reproduction
 # Full study: 5 variants x 5 seeds x 3 datasets = 75 runs
 .venv/bin/python script/stage_5_script/run_ablation.py
-.venv/bin/python script/stage_5_script/summarize_ablation.py result/stage_5_result/hiral_ablation/main
+.venv/bin/python script/stage_5_script/summarize_ablation.py result/stage_5_result/hiral_ablation/main_v2
 ```
 
 Each run saves its configuration, environment, exact split indices, graph counts,
@@ -37,3 +37,7 @@ Use a new output directory when changing the protocol or implementation. Histori
 team outputs are preserved. Summaries report sample standard deviations and mean
 paired metric differences from baseline; figures use predetermined seed 42.
 The main validation-selected baseline can differ from the team's final-epoch result.
+
+Protocol v2 preserves repeated link weights and existing self-loops exactly as
+the team loader does. The discarded main/ directory contains preliminary v1
+runs that deduplicated links; do not use those runs in the report.

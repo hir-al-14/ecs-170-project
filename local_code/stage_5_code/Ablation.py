@@ -19,9 +19,27 @@ def graph_operator(edges, n_nodes, variant, seed):
         rng = np.random.default_rng(seed)
         removed = rng.choice(len(pairs), size=int(0.2 * len(pairs)), replace=False)
         pairs = np.delete(pairs, removed, axis=0)
-    row = np.concatenate((pairs[:, 0], pairs[:, 1]))
-    col = np.concatenate((pairs[:, 1], pairs[:, 0]))
-    adj = sp.coo_matrix((np.ones(len(row)), (row, col)), shape=(n_nodes, n_nodes)).tocsr()
+    edges = np.asarray(edges)
+    adj = sp.coo_matrix(
+        (np.ones(len(edges)), (edges[:, 0], edges[:, 1])),
+        shape=(n_nodes, n_nodes),
+    ).tocsr()
+    # Match the team loader: repeated links are weights, not binary edges.
+    adj = adj.maximum(adj.T)
+    if variant == 'drop_edges_20':
+        keep = {tuple(pair) for pair in pairs.tolist()}
+        coo = adj.tocoo()
+        mask = np.array([
+            i == j or (min(i, j), max(i, j)) in keep
+            for i, j in zip(coo.row, coo.col)
+        ])
+        adj = sp.coo_matrix(
+            (coo.data[mask], (coo.row[mask], coo.col[mask])),
+            shape=adj.shape,
+        ).tocsr()
+    if variant == 'no_self_loops':
+        adj.setdiag(0)
+        adj.eliminate_zeros()
     if variant == 'mlp':
         adj = sp.eye(n_nodes, format='csr')
     else:
