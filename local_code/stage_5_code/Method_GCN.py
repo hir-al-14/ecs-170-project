@@ -15,4 +15,3 @@ class GCN(nn.Module):
         x = F.relu(self.gc1(torch.sparse.mm(adj, x)))
         x = F.dropout(x, p=self.drop, training=self.training) # reduce overfitting
         return self.gc2(torch.sparse.mm(adj, x))
-
